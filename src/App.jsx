@@ -3,7 +3,7 @@ import { PlayerProvider } from "./context/PlayerContext";
 import { Sidebar } from "./components/layout/Sidebar";
 import { Topbar } from "./components/layout/Topbar";
 import { HomePage } from "./components/home/HomePage";
-import { SearchPage } from "./components/search/SearchPage";
+import  SearchPage  from "./components/search/SearchPage";
 import { ExplorePage } from "./components/explore/ExplorePage";
 import { LibraryPage } from "./components/library/LibraryPage";
 import { AIDJStudio } from "./components/ai/AIDJStudio";
@@ -14,6 +14,7 @@ import { NowPlayingModal } from "./components/player/NowPlayingModal";
 import { QueueDrawer } from "./components/player/QueueDrawer";
 import { CreatePlaylistModal } from "./components/library/CreatePlaylistModal";
 import "./App.css";
+//import SearchPage from "./components/search/SearchPage";
 
 function MelodifyApp() {
   const [activePage, setActivePage] = useState("home");
