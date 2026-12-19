@@ -31,3 +31,20 @@ dist-ssr
 node_modules/
 venv/
 __pycache__/
+
+# Environment variables - never upload secrets
+.env
+.env.*
+!.env.example
+
+# Backend secrets
+backend/.env
+backend/.env.*
+!backend/.env.example
+
+# Dependencies and generated files
+node_modules/
+dist/
+venv/
+__pycache__/
+*.pyc
