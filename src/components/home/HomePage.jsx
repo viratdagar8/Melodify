@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+
 import { ChevronLeft, ChevronRight, Sparkles, TrendingUp, Compass, Headphones, Disc3 } from "lucide-react";
 import { HeroSection } from "./HeroSection";
 import { MusicCard } from "../cards/MusicCard";
@@ -11,7 +12,7 @@ import {
   POPULAR_ARTISTS,
   GENRE_CATEGORIES
 } from "../../data/mockData";
-import { searchTracks, getTrendingTracks } from "../../api/jamendoApi";
+import { searchJioSaavnTracks } from "../../api/jiosaavnApi";
 import { usePlayer } from "../../context/PlayerContext";
 
 // Top-level SectionRow component with scroll buttons
@@ -80,23 +81,23 @@ export const HomePage = ({
 
   useEffect(() => {
     let isMounted = true;
-    const loadHomeData = async () => {
-      try {
-        const [trending, madeForYou, aiRecs] = await Promise.all([
-          getTrendingTracks(10),
-          searchTracks("electronic", 8),
-          searchTracks("chill", 8)
-        ]);
+   const loadHomeData = async () => {
+  try {
+    const [trending, madeForYou, aiRecs] = await Promise.all([
+      searchJioSaavnTracks("Hindi trending songs", 10),
+      searchJioSaavnTracks("Bollywood romantic songs", 8),
+      searchJioSaavnTracks("Punjabi hits", 8)
+    ]);
 
-        if (isMounted) {
-          if (trending && trending.length > 0) setTrendingTracks(trending);
-          if (madeForYou && madeForYou.length > 0) setMadeForYouTracks(madeForYou);
-          if (aiRecs && aiRecs.length > 0) setAiRecommendedTracks(aiRecs);
-        }
-      } catch (err) {
-        console.warn("Home data fetch fallback:", err.message);
-      }
-    };
+    if (isMounted) {
+      if (trending.length) setTrendingTracks(trending);
+      if (madeForYou.length) setMadeForYouTracks(madeForYou);
+      if (aiRecs.length) setAiRecommendedTracks(aiRecs);
+    }
+  } catch (err) {
+    console.warn("Home data fetch failed:", err);
+  }
+};
 
     loadHomeData();
     return () => { isMounted = false; };

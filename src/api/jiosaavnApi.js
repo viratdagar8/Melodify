@@ -25,7 +25,7 @@ export const searchJioSaavnTracks = async (query, limit = 20) => {
   if (!query?.trim()) return [];
 
   const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 10000);
+  const timeoutId = setTimeout(() => controller.abort(), 30000);
 
   try {
     const url = `${BASE_URL}/result/?query=${encodeURIComponent(query.trim())}`;
@@ -53,10 +53,15 @@ export const searchJioSaavnTracks = async (query, limit = 20) => {
       .filter((song) => song.media_url || song.vlink)
       .slice(0, limit)
       .map(formatJioSaavnTrack);
-  } catch (error) {
+ } catch (error) {
+  if (error.name === "AbortError") {
+    console.warn("JioSaavn request timed out. Please try again.");
+  } else {
     console.error("JioSaavn search failed:", error);
-    return [];
-  } finally {
-    clearTimeout(timeoutId);
   }
+
+  return [];
+} finally {
+  clearTimeout(timeoutId);
+}
 };
