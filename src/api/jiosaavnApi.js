@@ -1,6 +1,8 @@
+
 // MELODIFY — JioSaavn API Service
 
-const BASE_URL = "http://127.0.0.1:5100";
+const BASE_URL =
+  import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:5100";
 
 const formatJioSaavnTrack = (track) => ({
   id: `jiosaavn-${track.id}`,
@@ -28,7 +30,9 @@ export const searchJioSaavnTracks = async (query, limit = 20) => {
   const timeoutId = setTimeout(() => controller.abort(), 30000);
 
   try {
-    const url = `${BASE_URL}/result/?query=${encodeURIComponent(query.trim())}`;
+    const url = `${BASE_URL}/result/?query=${encodeURIComponent(
+      query.trim()
+    )}`;
 
     const response = await fetch(url, {
       signal: controller.signal,
@@ -40,7 +44,6 @@ export const searchJioSaavnTracks = async (query, limit = 20) => {
 
     const data = await response.json();
 
-    // Your API response is an array of song objects.
     const songs = Array.isArray(data)
       ? data
       : Array.isArray(data.results)
@@ -49,19 +52,20 @@ export const searchJioSaavnTracks = async (query, limit = 20) => {
           ? data.data
           : [];
 
-    return songs
+    const formattedTracks = songs
       .filter((song) => song.media_url || song.vlink)
-      .slice(0, limit)
       .map(formatJioSaavnTrack);
- } catch (error) {
-  if (error.name === "AbortError") {
-    console.warn("JioSaavn request timed out. Please try again.");
-  } else {
-    console.error("JioSaavn search failed:", error);
-  }
 
-  return [];
-} finally {
-  clearTimeout(timeoutId);
-}
+    return formattedTracks.slice(0, limit);
+  } catch (error) {
+    if (error.name === "AbortError") {
+      console.warn("JioSaavn request timed out.");
+    } else {
+      console.error("JioSaavn search failed:", error);
+    }
+
+    return [];
+  } finally {
+    clearTimeout(timeoutId);
+  }
 };
